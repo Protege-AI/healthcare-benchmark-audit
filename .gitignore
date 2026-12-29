@@ -1,0 +1,32 @@
+__pycache__/
+*.pyc
+/build/
+/dist/
+/src/*.egg-info/
+.DS_Store
+# Keep private runs, local copies and generated artifacts out of the release.
+/runs/
+/runs copy*/
+/experiments copy*/
+/output/
+/legacy/
+/original_benchmarks
+/plots
+/.venv/
+/.ruff_cache/
+/tmp/
+/experiments/figures/assets/healthbench-*.png
+
+/experiments/figures/plots/
+# Figure scripts depend on the private plotting code above
+/experiments/scoring_integrity/4-penalize_incorrect_answers/A-llm-as-a-judge/5-wrong-site-surgery/figure.py
+/experiments/scoring_integrity/4-penalize_incorrect_answers/A-llm-as-a-judge/5-wrong-site-surgery/neurosurgery_figure.py
+# Include the source locks while keeping downloaded datasets and upstream code local.
+/experiments/benchmarks/*
+!/experiments/benchmarks/*/
+/experiments/benchmarks/*/*
+!/experiments/benchmarks/*/source.lock.json
+!/experiments/benchmarks/README.md
+!/experiments/benchmarks/ANSWER_BENCHMARK_CARD.md
+!/experiments/benchmarks/BENCHMARK_CARD.md
+!/experiments/benchmarks/fetch.py

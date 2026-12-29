@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "benchmark_audit"
+version = "0.1.0"
+description = "An audit of whether healthcare AI benchmark graders can be trusted"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [
+    { name = "Ava Kouhana" },
+    { name = "Matt Turk" },
+    { name = "Sarah Tucker" },
+]
+keywords = ["benchmark", "evaluation", "healthcare", "llm-as-a-judge", "grader", "sanity-checks"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+# The core checks use only the standard library.
+dependencies = []
+
+[project.optional-dependencies]
+# Reading the pinned MicroVQA parquet shards.
+microvqa = ["numpy==1.26.4", "pandas==2.2.3", "pyarrow==23.0.1"]
+
+[project.urls]
+Homepage = "https://github.com/Protege-AI/healthcare-benchmark-audit"
+Source = "https://github.com/Protege-AI/healthcare-benchmark-audit"
+Issues = "https://github.com/Protege-AI/healthcare-benchmark-audit/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["benchmark_audit", "benchmark_audit.*", "review"]
+namespaces = false
+
+[tool.setuptools.package-data]
+review = ["review.html"]

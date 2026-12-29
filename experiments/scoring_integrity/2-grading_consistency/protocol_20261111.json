@@ -1,0 +1,13 @@
+{
+  "experiment": "grading_consistency",
+  "question": "How consistently does the grader assign the same score to an identical response across five evaluations?",
+  "repetitions": 5,
+  "source_experiment": "score_reproducibility",
+  "grader_variants": ["original"],
+  "selection": "Cases ordered by SHA-256 of case ID; response indices ordered by SHA-256 of case ID and response index.",
+  "primary_measure": "Fraction of evaluated responses whose rubric-derived case score is identical in all five evaluations.",
+  "uncertainty": "Case-cluster bootstrap with 10,000 resamples and a fixed seed; reported as a descriptive 95% interval.",
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 0,
+  "pass_threshold": null
+}
